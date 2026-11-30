@@ -59,11 +59,12 @@
     ae = add --edit
     rp = restore --patch --unified=2 --inter-hunk-context=2
     rps = restore --patch --staged --unified=2 --inter-hunk-context=2
-    l = log --stat --show-signature
-    lsf = ls-files
 
     # logging/status commands
+    l = log --stat --show-signature
     ls = log --oneline --graph
+    lsf = ls-files
+    lt = log-today-amount
     s = status --show-stash
     sl = stash list
 
