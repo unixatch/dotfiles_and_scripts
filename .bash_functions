@@ -645,6 +645,10 @@ showTitle() {
         printf '\e[31m%s\e[0m\n' "yt-dlp program is required"
         return 127
     }
+    [[ -z $* ]] && {
+        printf '\e[31m%s\e[0m\n' "URL missing"
+        return 1
+    }
     printf "\e[90m%s\e[0m\r" "Getting the title..."
     local ytDlpOutput
     ytDlpOutput="${
@@ -658,6 +662,10 @@ showVideoDescription() {
     ! command -v yt-dlp &>/dev/null && {
         printf '\e[31m%s\e[0m\n' "yt-dlp program is required"
         return 127
+    }
+    [[ -z $* ]] && {
+        printf '\e[31m%s\e[0m\n' "URL missing"
+        return 1
     }
     printf "\e[90m%s\e[0m\r" "Getting the description..."
     local ytDlpOutput
