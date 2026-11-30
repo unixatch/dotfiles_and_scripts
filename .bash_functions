@@ -703,7 +703,7 @@ showVideoMetadataInFile() {
         d|description) keyword='$Description'; paging="true" ;;
     esac
     $paging && {
-        exiftool -printFormat "$keyword" "$2" | $PAGER
+        exiftool -printFormat "$keyword" "$2" | eval "$PAGER"
         return
     }
     exiftool -printFormat "$keyword" "$2"
