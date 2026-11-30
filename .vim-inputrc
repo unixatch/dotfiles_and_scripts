@@ -299,7 +299,10 @@ func! ShowDetailorHover(command)
     if prev_bufnr != bufnr()
         setlocal wrap!
     endif
-    if ftype != "typescript" | return "" | endif
+    " Not typescript or no window created
+    if ftype != "typescript" || &filetype == ftype
+        return ""
+    endif
 
     " Adds coloring to
     " the god awful typescript errors
