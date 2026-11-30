@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+leftPadding=28
+yellow=$'\e[33m' normal=$'\e[0m'
+
+printf "\n%${leftPadding}s\n\n" "${yellow}${
+    # How many commits have been created today
+    git ls --since=today | wc -l
+}$normal commits today"
+
