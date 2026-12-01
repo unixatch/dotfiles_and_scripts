@@ -82,15 +82,14 @@ ${
     # In here because this way
     # there's no extraneous array laying around
     local tmpPAGER=(
-        "less"
-        "--+no-init"
-        "--incsearch"
-        "--LONG-PROMPT"
-        "--ignore-case"
-        "--use-color"
-        "--RAW-CONTROL-CHARS"
+        --+no-init
+        --incsearch
+        --LONG-PROMPT
+        --ignore-case
+        --use-color
+        --RAW-CONTROL-CHARS
     )
-    export PAGER="${tmpPAGER[*]}"
+    export PAGER="less" LESS="${tmpPAGER[*]}"
 }
 PS2=""
 
@@ -128,7 +127,7 @@ export GPG_TTY
 }
 
 # Avoids changing directory when it shouldn't
-(( SHLVL == 1 )) && {
+(( ! _loaded_once && SHLVL == 1 )) && {
     clear
     "cd" ~/storage/downloads/ || exit 1
     cal --monday
@@ -139,5 +138,6 @@ export GPG_TTY
     ls --color=always --format=vertical --sort=size --reverse
     echo -ne "$cleanupMsg\n"
 }
+_loaded_once=1
 source "$HOME"/.local/share/leaf/completions/leaf.bash
 
