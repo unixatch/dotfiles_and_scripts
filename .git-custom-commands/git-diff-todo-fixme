@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+COMMENT_SYMBOL="\\/\\/|\\/\\*|#|^\s*;"
+REGEX="($COMMENT_SYMBOL) (TODO|FIXME).*$"
+
+# Whole project or a specific file
+diffOutput="${
+    git d "${1:-.}" \
+        | grepdiff --output-matching=hunk "$REGEX"
+}"
+
+if [[ -n $diffOutput && -t 1 ]] ;then
+    echo "$diffOutput" | delta
+else
+    echo "$diffOutput"
+fi
+
