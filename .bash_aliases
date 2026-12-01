@@ -14,7 +14,7 @@ alias cls='
         "$( ls --color=always -C -S )" \
         "$(
             [[ -d .git/ ]] && {
-                git -c "color.status=always" s 
+                git -c "color.status=always" s
             } || printf "\e[A"
         )"
 '
@@ -95,8 +95,7 @@ alias ffmpeg="ffmpeg -hide_banner"
 alias ffplay="ffplay -hide_banner"
 alias qalc="qalc --color"
 alias showAllFunctions="compgen -c | less"
-alias history="history | less" # | tac 
-alias delta="delta --pager=less"
+alias history="history | \$PAGER" # | tac
 # Open vim with tabs for each file
 alias vim="vim -p -X"
 alias view="view -p"
@@ -104,7 +103,6 @@ alias wine="wine-stable"
 alias bat="
     bat \
         --chop-long-lines \
-        --pager \"\$PAGER\" \
         --map-syntax '*.conf:ini' \
 "
 alias uni-search="uni \
