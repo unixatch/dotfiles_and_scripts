@@ -24,6 +24,8 @@ alias ping="ping -c 5"
 # For typos
 alias cl="cls" cld="cls" clw="cls" cim="vim"
 alias giy="git" got="git"
+# shellcheck disable=2139
+alias git="LESS='$LESS --quit-if-one-screen' git"
 
 alias grep="grep --color=always --perl-regexp"
 alias shred="shred --zero"
