@@ -34,6 +34,10 @@ au! FileType {sh,bash,zsh,c} {
     legacy let g:ft_man_open_mode = 'tab'
     legacy let g:ft_man_folding_enable = 1
     set keywordprg=:Man
+    # Respect the shebang
+    if getline(1) =~ "#\!\/.*bash"
+        set foldmethod=indent filetype=bash
+    endif
 }
 
 " Faster response after being idle
@@ -129,13 +133,9 @@ set confirm
 set undofile
 set undodir=~/.vim/undo_history/
 
-augroup BashFiles
-    autocmd!
-    au VimEnter,WinEnter,BufRead .bashrc,*.bash{,_*}
-        \ set foldmethod=indent filetype=bash
-
+augroup LfrcFix
     " Fixes lf syntax when using bash syntax
-    au VimEnter lfrc ++once set syntax=bash | set syntax=lf
+    au! VimEnter lfrc ++once set syntax=bash | set syntax=lf
 augroup END
 
 " Enables comment-install plugin
