@@ -77,7 +77,7 @@
 
     # diff commands
     d = diff --minimal
-    dcode = d -I'// (TODO|FIXME)*'
+    dcode = d -I'(//|"#") (TODO:|FIXME:)*'
     dTF = diff-todo-fixme
     ds = diff --stat
     dc = d --cached
