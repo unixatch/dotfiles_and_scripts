@@ -493,7 +493,7 @@ let g:undotree_ShortIndicators = 1
 
 call plug#begin()
     " Format normal text
-    Plug 'godlygeek/tabular', { 'on': 'Tabularize' }
+    Plug 'godlygeek/tabular', { 'on': ['Tabularize', 'AddTabularPattern'] }
     " Git plugin
     Plug 'tpope/vim-fugitive', { 'on': ['Git', 'Ggrep'] }
     " status line plugin
