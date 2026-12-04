@@ -31,7 +31,6 @@ alias grep="grep --color=always --perl-regexp"
 alias shred="shred --zero"
 alias rm="trash"
 alias rmdir="trash"
-alias man="qman"
 alias less="
     less \
         --ignore-case \
