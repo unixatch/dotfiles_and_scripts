@@ -9,6 +9,9 @@ set cpo&vim
 " Align properties in an object
 AddTabularPattern properties /:\zs/l1c0
 
+" Align unions
+AddTabularPattern unions /|/l1c1
+
 " Restore the saved value of 'cpo'
 let &cpo = s:save_cpo
 unlet s:save_cpo
