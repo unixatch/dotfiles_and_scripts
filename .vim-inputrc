@@ -262,6 +262,9 @@ noremap <M-Right> :tabnext<cr>
 tnoremap <M-Left>  <c-x>:tabprevious<cr>
 tnoremap <M-Right> <c-x>:tabnext<cr>
 
+" Right delete quickly
+imap <Esc>k <C-o>D
+
 " ————————— PLUGINS —————————
 " comment plugin
 au VimEnter * ++once {
