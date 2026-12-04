@@ -82,6 +82,7 @@ ${
     # In here because this way
     # there's no extraneous array laying around
     local tmpPAGER=(
+        --emouse=vscroll --wheel-lines=2
         --+no-init
         --incsearch
         --LONG-PROMPT
