@@ -28,6 +28,23 @@ map ss :{{
     set reverse true
 }}
 map sf $ffprobe -hide_banner "$f" 2>&1 | $PAGER
+# Shows the length of a video
+map gt %{{
+    shopt -s extglob
+    [[ -e $f && $f != *.@(webm|mp4|mkv) ]] && {
+        printf '\e[90m%s\e[0m\n' "Not a supported file format"
+        exit 1
+    }
+
+    # Searches for a time format (hh:mm:ss.ms) and
+    # the first one it finds, it shows it
+    printf "${
+        GREP_COLORS="ms=04" \
+            grep --max-count=1 --color=always \
+                 --perl-regexp --only-matching --text \
+                 "\d{1,2}:\d{1,2}:\d{1,2}.\d+" "$f"
+    }"
+}}
 # Better show where the link points to
 # (toggle: default ←→ link view)
 map sl %{{
