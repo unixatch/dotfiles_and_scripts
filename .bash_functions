@@ -787,4 +787,16 @@ showTSErrorFileList() {
         esac
     done < <(tsc --pretty)
 }
+showJSON() {
+    [[ -z $* ]] && {
+        printf '%s\n' "showJSON [-h|--help] <file|json>" \
+                  "Shows json in a pretty format"
+        return 1
+    }
+    [[ -e $1 ]] && {
+        python -m json "$1"
+        return
+    }
+    printf '%s' "$1" | python -m json
+}
 
