@@ -371,45 +371,21 @@ diffLines() {
     echo "$deltaOutput"
 }
 eslintLess() {
-    [[ -z "$1" || "$1" =~ --help|-h ]] && {
-        echo "eslintLess <files...>"
+    [[ -z "$*" || "$1" =~ --help|-h ]] && {
+        echo "eslintLess [config_file] <files...>"
         echo
         return 1
     }
-    LESSOPEN='' less \
-        -f \
-        <(
-            'eslint' \
-                --color \
-                -c ~/js-scripts/eslint/eslint.config.mjs \
-                "$@"
-        )
-}
-checkJSTypes() {
-    [[ -z "$1" || "$1" =~ --help|-h ]] && {
-        echo "checkJSTypes <main_file.mjs> [files.mjs...]"
-        echo
-        return 1
-    }
-    local typesFolder="$PREFIX/lib/node_modules/@types/"
-    LESSOPEN='' less -R \
-        -f \
-        <(
-            npx tsc \
-                --target esnext \
-                --lib esnext \
-                --module esnext \
-                --moduleResolution node \
-                \
-                --excludeDirectories "node_modules/" \
-                --typeRoots "$typesFolder" \
-                \
-                --allowJs \
-                --checkJs \
-                --noEmit \
-                --pretty \
-                "$@"
-        )
+    local configPath
+    [[ "$1" != *.[mc]*[jt]*s ]] && configPath="./eslint.config.ts"
+    configPath="${configPath:=$1}"
+    shift
+
+    less -f <(
+        'eslint' \
+            --config "$configPath" \
+            --color "$@"
+    )
 }
 trash() {
     local esc="\033["
