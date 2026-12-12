@@ -331,10 +331,10 @@ func GitGrepSearch()
     let input = input('Search pattern: ')
     if empty(input) | return "" | endif
 
-    Ggrep -q --context 5 --show-function $"{input}"
+    Ggrep -q --context 5 --show-function input
     wincmd j | normal tt
 endfunc
-noremap <silent> <expr> gs GitGrepSearch()
+noremap <silent> gs :call GitGrepSearch()<cr>
 
 " Smarter way to manage the ALEPopulateQuickfix command
 func ShowAleQuickFixList()
