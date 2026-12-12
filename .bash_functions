@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
 
 # Meant to be sourced
-(( sourcedOnce )) && { unset sourcedOnce; return; }
+(( sourcedOnce )) && [[ $1 == "auto" ]] && { 
+    unset sourcedOnce
+    return
+}
 
 # Sourcing files
-[[ -d "${sourcePath:=$PWD/bash_functions}" ]] && {
+[[ -d "${sourcePath:=$PWD/bash_functions}" || $1 != "auto" ]] && {
     sourcedOnce=1
-    pushd ./bash_functions/ >/dev/null || chdirExitCode=$?
+    # Makes it possible to pass a custom path
+    if [[ $1 != "auto" && -d $1 ]] ;then
+        sourcePath="$1"
+        pushd "$sourcePath" >/dev/null || chdirExitCode=$?
+    else
+        pushd ./bash_functions/ >/dev/null || chdirExitCode=$?
+    fi
     for sourceFile in "$sourcePath"/*.bash ;{
         # No valid files inside, skip
         [[ $sourceFile == "$sourcePath/*.bash" ]] && break
@@ -15,7 +24,6 @@
         source "$sourceFile" || {
             printf "\e[31m$?: %s\e[0m\n" \
                    "failed to source $sourceFile"
-            read -r
         }
     }
     popd >/dev/null || chdirExitCode=$?
@@ -23,7 +31,6 @@
     (( ${chdirExitCode:-0} > 0 )) && {
         printf "\e[31m$chdirExitCode: %s\e[0m\n" \
                "failed to change directory"
-        read -r
     }
     unset chdirExitCode sourceFile
 }
