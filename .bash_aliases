@@ -102,5 +102,4 @@ alias uni-search="
         --pager search \
 "
 alias updatePackageLock="npm i --package-lock-only"
-alias showMarkdowns="grip"
 
