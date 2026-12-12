@@ -100,8 +100,20 @@ map gr ${{
                     '$resetCursor'
     }" EXIT
 
+    history_state_path="$HOME/.local/state/lf_gr/history"
+
+    # In case history's folder doesn't exist
+    [[ ! -d ${history_state_path%/*} ]] &&    mkdir -p "${history_state_path%/*}"
+    # In case its file doesn't exist
+    [[ ! -f $history_state_path      ]] && printf "" > "$history_state_path"
+    history -r "$history_state_path"
+
     # Gets the search term
-    read -rep 'Search pattern: ' pattern
+    read -rEp 'Search pattern: ' pattern
+
+    # Save what was typed
+    history -s "$pattern"
+    history -w "$history_state_path"
 
     # Checks if anything matches
     grepOutput="${
