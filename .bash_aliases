@@ -31,14 +31,6 @@ alias grep="grep --color=always --perl-regexp"
 alias shred="shred --zero"
 alias rm="trash"
 alias rmdir="trash"
-alias less="
-    less \
-        --ignore-case \
-        --incsearch \
-        --LONG-PROMPT \
-        --use-color \
-        --RAW-CONTROL-CHARS \
-"
 alias which="command -V"
 alias wget="wget --adjust-extension --convert-links"
 alias wget-local="
@@ -104,9 +96,10 @@ alias bat="
         --chop-long-lines \
         --map-syntax '*.conf:ini' \
 "
-alias uni-search="uni \
-    --format '%(char l:auto)%(wide_padding)%(name t)' \
-    --pager search \
+alias uni-search="
+    uni \
+        --format '%(char l:auto)%(wide_padding)%(name t)' \
+        --pager search \
 "
 alias updatePackageLock="npm i --package-lock-only"
 alias showMarkdowns="grip"
