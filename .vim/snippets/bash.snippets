@@ -1,5 +1,9 @@
 extends sh
 
+snippet shchkDisable
+	# shellcheck disable=$0
+snippet shchkSource
+	# shellcheck source=$0
 snippet fora
 	for (( i = 0; i < $1; ++i )) ;{
 		$0
@@ -30,3 +34,4 @@ snippet =~
 	}
 snippet echoe
 	echo -e "$0"
+
