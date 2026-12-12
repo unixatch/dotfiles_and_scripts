@@ -176,7 +176,7 @@ showTrashingDelay() {
     }
     local trash_time
     mapfile -n 1 trash_time < ~/.trash_cleanup_time
-    qalc --terse \
+    qalc --color --terse \
         '('"${trash_time[0]}"' - timestamp(now)) seconds'
 }
 unameAll() {
