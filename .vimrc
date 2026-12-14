@@ -143,7 +143,10 @@ packadd comment
 
 " Sets folding
 set foldlevel=99
-set foldmethod=syntax
+    " Needed because yats builtin is a bit broken
+let &foldmethod =
+\   bufname() =~ '\v\.(ts|tsx|mts)$'
+\       ? "indent" : "syntax"
 
 " Set numbers
 set numberwidth=1
