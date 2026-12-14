@@ -214,13 +214,26 @@ map D ${{
     printf '%b' "$saveCursor" \
                 "$openAlternateBuffer" \
                 "$goTo1Line"
-    printf '%s\n' "${lines[@]/#*\/}"
-    while read -p "Wanna trash ${#lines[@]} files/folders? [y|n] " -r confirmation ;do
+
+    renderText() {
+        local gray=$'\e[90m' \
+              brightYellow=$'\e[93m' \
+              normal=$'\e[0m'
+        local format="\n$brightYellow%s$normal[$gray%s$normal%s$gray%s$normal] "
+
+        printf '%s\n' "${lines[@]/#*\/}"
+        printf "$format" \
+               "Wanna trash ${#lines[@]} files/folders? " \
+               "y" "|" "n"
+    }
+    renderText
+    while read -r confirmation ;do
         case "$confirmation" in
             y|Y|s|S) break ;;
             n|N) exit 1 ;;
             *) printf '%b' "$goTo1Line" "\e[0J" ;;
         esac
+        renderText
     done
     green="\e[32m"; underline="\e[4m" normal="\e[0m"
     greenTextFmt="${green}trashed$normal $underline%s$normal\n"
