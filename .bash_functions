@@ -288,7 +288,8 @@ showTSErrorFileList() {
                "Non-existent typescript project inside current directory"
         return 1
     }
-    local regex='Found [0-9]+ errors in [0-9]+ files.' foundIt
+    local regex='Found [0-9]+ errors in ([0-9]+ files.|the same file, )' \
+          foundIt
 
     while read -r line ;do
         case "$foundIt" in
