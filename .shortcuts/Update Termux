@@ -93,8 +93,10 @@ getPIDAndWait
 read -r last_apt_cache_clean < ~/.apt_cache_clean_time
 
 if (( EPOCHSECONDS - last_apt_cache_clean > 60**2 * (24 * 3) )) ;then
-    printf "\n${Gray}%s$NORMAL\n" 'auto-clean && auto-remove'
-    apt-get -y auto-clean && apt-get -y auto-remove &
+    {
+        printf "\n${Gray}%s$NORMAL\n" 'auto-clean && auto-remove'
+        apt-get -y auto-clean && apt-get -y auto-remove
+    } &
     getPIDAndWait
 
     echo $EPOCHSECONDS > ~/.apt_cache_clean_time
