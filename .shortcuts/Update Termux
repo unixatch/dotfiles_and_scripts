@@ -56,13 +56,14 @@ printf "$BOLD$Red%s$NORMAL:\n\n" "npm"
 
 # Node and [java/type]script
 printf '%b' \
-       "$Gray" "\nGlobal packages:"$'\n' "$NORMAL"
+       "$Gray" "Global packages:"$'\n' "$NORMAL"
 npm upgrade --global --min-release-age 4 &
 getPIDAndWait
 echo
 termux-fix-shebang "$PREFIX/bin/npm"
 
 # Inside ~/.shortcuts folder
+# shellcheck disable=1091
 source ./update_npm_projects.bash &
 getPIDAndWait
 
