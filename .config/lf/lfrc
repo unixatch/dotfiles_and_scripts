@@ -275,7 +275,8 @@ map M $mkdir "$PWD/new-dir"
 map T $touch "$PWD/new-file"
 
 map i ${{
-    [[ ${f##*/} == "lfrc" ]] && language=("--language" "bash")
+    [[ ${f##*/} == "lfrc"  ]] && language=("--language" "bash")
+    [[ ${f##*/} =~ \.vim.* ]] && language=("--language" "viml")
 
     bat \
         --chop-long-lines \
