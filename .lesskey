@@ -1,5 +1,6 @@
 #command
     \  forw-search
-    j back-line
-    k forw-line
+    j  back-line
+    k  forw-line
+    !n clear-search
 
