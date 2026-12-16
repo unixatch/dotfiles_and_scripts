@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 
-alias ls="
-    ls \
-        --human-readable \
-        --group-directories-first \
-        --classify --time-style=long-iso \
-        --sort=size --reverse \
-"
+# Bash-only builtin versions
 alias clear='printf "\e[H\e[2J\e[3J"'
 alias cls='
     printf "%b%s\n\n%s\n" \
@@ -18,35 +12,45 @@ alias cls='
             } || printf "\e[A"
         )"
 '
-alias cd="builtin pushd >/dev/null" p="popd >/dev/null"
-alias c="cls" l="ls"
-alias ping="ping -c 5"
-# For typos
-alias cl="cls" cld="cls" clw="cls" cim="vim"
-alias giy="git" got="git"
+alias   cd="builtin pushd >/dev/null" p="popd >/dev/null"
+alias jobs="jobs -l" rm="trash" rmdir="trash"
+
+# Typos
+alias   c="cls"   l="ls"   cl="cls" \
+      cld="cls" clw="cls" cim="vim" \
+      giy="git" got="git"
 # shellcheck disable=2139
 alias git="LESS='$LESS --quit-if-one-screen' git"
 
-alias grep="grep --color=always --perl-regexp"
-alias shred="shred --zero"
-alias rm="trash"
-alias rmdir="trash"
-alias which="command -V"
-alias wget="wget --adjust-extension --convert-links"
+# Config likes
+alias showAllFunctions='compgen -c | $PAGER' \
+                  ping="ping -c 5"
+alias ls="
+    ls \
+        --human-readable \
+        --group-directories-first \
+        --classify --time-style=long-iso \
+        --sort=size --reverse \
+"
+alias grep="grep --color=always --perl-regexp" \
+     shred="shred --zero"                      \
+     which="command -V"                        \
+      wget="wget --adjust-extension --convert-links"
 alias wget-local="
     'wget' \
         --adjust-extension \
         --convert-links \
         --page-requisites \
 "
-alias du="du --human-readable"
-alias open="termux-open"
-alias pwsh="proot-distro login debian"
+alias   du="du --human-readable" \
+      open="termux-open"         \
+      pwsh="proot-distro login debian"
 # Enable colors always for tree
-alias tree="tree -C"
-alias ncdu="ncdu --extended --show-percent --color dark"
-alias ip="ip -c=always"
-alias ips="ip -brief -all address"
+alias terminfo='$PAGER ~/terminfo.txt'                       \
+          tree="tree -C"                                     \
+          ncdu="ncdu --extended --show-percent --color dark" \
+            ip="ip -c=always"                                \
+           ips="ip -brief -all address"
 alias diff="
     diff \
         --color=always \
@@ -54,8 +58,6 @@ alias diff="
         --text \
         --report-identical-files \
 "
-alias jobs="jobs -l"
-alias terminfo="less ~/terminfo.txt"
 # Download with metadata, at 1080p
 # with a normal filename for yt-dlp
 alias yt-dlp="
@@ -81,16 +83,14 @@ alias yt-dlp-audio="
         --audio-format opus \
         --audio-quality 0 \
 "
-alias ffprobe="ffprobe -hide_banner"
-alias ffmpeg="ffmpeg -hide_banner"
-alias ffplay="ffplay -hide_banner"
-alias qalc="qalc --color"
-alias showAllFunctions="compgen -c | less"
-alias history="history | \$PAGER" # | tac
+alias ffprobe="ffprobe -hide_banner" \
+       ffmpeg="ffmpeg  -hide_banner" \
+       ffplay="ffplay  -hide_banner" \
+         qalc="qalc    --color     "
 # Open vim with tabs for each file
-alias vim="vim -p -X"
-alias view="view -p"
-alias wine="wine-stable"
+alias vim="vim  -p -X " \
+     view="view -p    " \
+     wine="wine-stable"
 alias bat="
     bat \
         --chop-long-lines \
@@ -101,5 +101,5 @@ alias uni-search="
         --format '%(char l:auto)%(wide_padding)%(name t)' \
         --pager search \
 "
-alias updatePackageLock="npm i --package-lock-only"
+alias updatePackageLock="npm install --package-lock-only"
 
