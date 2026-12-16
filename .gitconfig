@@ -8,20 +8,20 @@
     autoCorrect = prompt
 [rebase]
     missingCommitsCheck = warn
-    autoStash = true
+    autoStash           = true
 [user]
-    email = 76928074+unixatch@users.noreply.github.com
-    name = unixatch
+    email      = 76928074+unixatch@users.noreply.github.com
+    name       = unixatch
     signingkey = unixatch
 [core]
-    autocrlf = input
+    autocrlf    = input
     compression = 9
-    whitespace = "fix"
-    pager = "delta"
-    editor = "vim"
+    whitespace  = "fix"
+    pager       = "delta"
+    editor      = "vim"
 
 [interactive]
-    singleKey = true
+    singleKey  = true
     diffFilter = delta --color-only
 [delta]
     navigate = true
@@ -30,22 +30,22 @@
     pager = "less -+X --incsearch -M -i --use-color"
 
 [grep]
-    context = 3
+    context        = 3
     extendedRegexp = true
 [log]
-    date = "format:%d/%m/%Y %H:%M:%S %z"
+    date         = "format:%d/%m/%Y %H:%M:%S %z"
     abbrevCommit = true
 [diff]
-    colorMoved = true
-    context = 10
-    colorMovedWS = "ignore-all-space"
+    colorMoved       = true
+    context          = 10
+    colorMovedWS     = "ignore-all-space"
     wsErrorHighlight = all
 [color "diff"]
-    oldMoved = magenta
-    oldMovedAlternative = magenta dim
-    newMoved = blue
-    newMovedDimmed = blue dim
-    newMovedAlternative = bold blue
+    oldMoved                  = magenta
+    oldMovedAlternative       = magenta dim
+    newMoved                  = blue
+    newMovedDimmed            = blue dim
+    newMovedAlternative       = bold blue
     newMovedDimmedAlternative = bold blue dim
 
 [merge]
@@ -55,18 +55,18 @@
 
 [alias]
     shoe = show
-    ap = add --patch --unified=2 --inter-hunk-context=2
-    ae = add --edit
-    rp = restore --patch --unified=2 --inter-hunk-context=2
-    rps = restore --patch --staged --unified=2 --inter-hunk-context=2
+    ap   = add --patch --unified=2 --inter-hunk-context=2
+    ae   = add --edit
+    rp   = restore --patch --unified=2 --inter-hunk-context=2
+    rps  = restore --patch --staged --unified=2 --inter-hunk-context=2
 
     # logging/status commands
-    l = log --stat --show-signature
-    ls = log --oneline --graph
+    l   = log --stat --show-signature
+    ls  = log --oneline --graph
     lsf = ls-files
-    lt = log-today-amount
-    s = status --show-stash
-    sl = stash list
+    lt  = log-today-amount
+    s   = status --show-stash
+    sl  = stash list
 
     # script for applying a stash interactivly
     sa = stash-apply-patch
@@ -76,17 +76,19 @@
     spop = stash pop
 
     # diff commands
-    d = diff --minimal
-    dcode = d -I'(//|"#") (TODO:|FIXME:)*'
-    dTF = diff-todo-fixme
-    ds = diff --stat
-    dc = d --cached
-    dcs = diff --staged --stat
+    d      = diff --minimal
+    dc     = d --cached
+    d-sbs  = !git d  | delta --side-by-side
+    dc-sbs = !git dc | delta --side-by-side
+    dcode  = d -I'(//|"#") (TODO:|FIXME:)*'
+    dTF    = diff-todo-fixme
+    ds     = diff --stat
+    dcs    = diff --staged --stat
 
-    rb = rebase --interactive
-    c = commit
-    ce = config --global --edit
-    cl = config --global --list
+    rb      = rebase --interactive
+    c       = commit
+    ce      = config --global --edit
+    cl      = config --global --list
     logFsck = !git l $(\
         git fsck \
         | awk '/dangling \\w+/ {print $NF}' \
@@ -96,7 +98,7 @@
     ff = only
 [credential]
     credentialStore = gpg
-    helper = manager # git-credential-manager
+    helper          = manager # git-credential-manager
 [credential "https://dev.azure.com"]
     useHttpPath = true
 [commit]
