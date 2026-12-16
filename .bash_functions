@@ -282,6 +282,15 @@ d() {
 
     printf '%b\n' "${list[@]}"
 }
+# Use the pager when showing the list
+# otherwise just as normal
+history() {
+    [[ -z "$*" ]] && {
+        builtin history | $PAGER
+        return
+    }
+    builtin history "$@"
+}
 showTSErrorFileList() {
     [[ ! -e ./tsconfig.json ]] && {
         printf '\e[31m%s\e[0m\n' \
