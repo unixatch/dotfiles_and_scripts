@@ -1,9 +1,22 @@
 extends sh
 
+# Shellcheck
 snippet shchkDisable
 	# shellcheck disable=$0
 snippet shchkSource
 	# shellcheck source=$0
+
+# variable snippets
+snippet ${
+	${$0}
+snippet $[
+	${$0[@]}
+snippet $#
+	${#$0[@]}
+snippet $:-
+	${$1:-$0}
+
+# Loops
 snippet fora
 	for (( i = 0; i < $1; ++i )) ;{
 		$0
@@ -12,6 +25,11 @@ snippet forin
 	for $1 in "$2" ;{
 		$0
 	}
+snippet wr
+	while read -r line ;do
+		$0
+	done < <($1)
+
 snippet [[
 	[[ $1 ]] && {
 		$0
@@ -24,10 +42,6 @@ snippet dec
 	declare -p ${0}
 snippet mapfile
 	mapfile -t $1 <<< "$0"
-snippet wr
-	while read -r line ;do
-		$0
-	done < <($1)
 snippet =~
 	[[ $1 =~ $2 ]] && {
 		$0
