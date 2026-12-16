@@ -60,11 +60,13 @@ set cursorline
 set termsync
 
 " Because performance
-augroup fix_Improve_InsertScrolling
-    autocmd!
-    au InsertEnter * set scrolloff=0 | :ALEToggle
-    au InsertLeave * set scrolloff=3 | :ALEToggle
-augroup END
+if v:progname !=? "view"
+    augroup fix_Improve_InsertScrolling
+        autocmd!
+        au InsertEnter * set scrolloff=0 | :ALEToggle
+        au InsertLeave * set scrolloff=3 | :ALEToggle
+    augroup END
+endif
 
 func! DeleteAfterwardsCMDLine()
     return getcmdline()->strcharpart(0, getcmdpos()-1)
@@ -72,35 +74,39 @@ endfunc
 
 " Opens a new tab dynamically
 " with git changes opened with delta
-au VimEnter */COMMIT_EDITMSG ++once {
-    execute("tab terminal")
+if v:progname !=? "view"
+    au VimEnter */COMMIT_EDITMSG ++once {
+        execute("tab terminal")
 
-    # Disable the history and run showCommitDiff.bash then
-    # automatically close the terminal from inside the script
-    call feedkeys("
-    \    set +o history; clear;
-    \    source ~/.vim/showCommitDiff.bash\<cr>"
-    \)
-    call feedkeys("\<C-x>:tabprevious\<cr>")
-    # Needed because feedkeys is async
-    au BufEnter */COMMIT_EDITMSG ++once
-                \ call feedkeys(
-                \     getline(1) == ""
-                \         ? "\<C-home>i" : "\<C-home>"
-                \ )
-}
+        # Disable the history and run showCommitDiff.bash then
+        # automatically close the terminal from inside the script
+        call feedkeys("
+        \    set +o history; clear;
+        \    source ~/.vim/showCommitDiff.bash\<cr>"
+        \)
+        call feedkeys("\<C-x>:tabprevious\<cr>")
+        # Needed because feedkeys is async
+        au BufEnter */COMMIT_EDITMSG ++once
+                    \ call feedkeys(
+                    \     getline(1) == ""
+                    \         ? "\<C-home>i" : "\<C-home>"
+                    \ )
+    }
+endif
 
 " Small tweaks only for
 " the file called COMMIT_EDITMSG
-augroup CommitMessageTweaks
-    autocmd!
-    au WinEnter */.git/COMMIT_EDITMSG ++once {
-        &textwidth  = 56
-        &shiftwidth =  2
-    }
-    au BufWritePost */.git/COMMIT_EDITMSG ++once set spell
-    au BufRead      */.git/COMMIT_EDITMSG ++once set noundofile
-augroup END
+if v:progname !=? "view"
+    augroup CommitMessageTweaks
+        autocmd!
+        au WinEnter */.git/COMMIT_EDITMSG ++once {
+            &textwidth  = 56
+            &shiftwidth =  2
+        }
+        au BufWritePost */.git/COMMIT_EDITMSG ++once set spell
+        au BufRead      */.git/COMMIT_EDITMSG ++once set noundofile
+    augroup END
+endif
 
 " Only for edit-and-execute-command
 au BufRead */usr/tmp/bash-fc.* ++once {
@@ -173,7 +179,9 @@ let mapleader = ","
 
 " :W sudo saves the file
 " (useful for handling the permission-denied error)
-command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
+if v:progname !=? "view"
+    command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
+endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => VIM user interface
@@ -360,7 +368,7 @@ set laststatus=2
 " Remap VIM 0 to first non-blank character
 map 0 ^
 
-if has("autocmd")
+if has("autocmd") && v:progname !=? "view"
     " Delete trailing white space on save, useful for some filetypes ;)
     fun! CleanExtraSpaces()
         let save_cursor = getpos(".")
@@ -382,8 +390,10 @@ endif
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Misc
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Remove the Windows ^M - when the encodings gets messed up
-noremap <Leader>m mmHmt:%s/<C-V><cr>//ge<cr>'tzt'm
+if v:progname !=? "view"
+    " Remove the Windows ^M - when the encodings gets messed up
+    noremap <Leader>m mmHmt:%s/<C-V><cr>//ge<cr>'tzt'm
+endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Helper functions
@@ -420,6 +430,24 @@ function! VisualSelection(direction, extra_filter) range
     let @" = l:saved_reg
 endfunc
 
+if v:progname ==? "view"
+    " All my keybindings
+    autocmd BufRead .vim-inputrc set filetype=vim
+    source ~/.vim-inputrc
+    " Reminder for these options
+    " set exrc secure thesaurus
+    finish
+endif
+
+" Use ale's builtin completion for typescript
+au! FileType typescript ++once set omnifunc=ale#completion#OmniFunc
+
+" Fixes performance
+augroup javascript_folding
+    autocmd!
+    au FileType javascript setlocal foldmethod=indent
+augroup END
+
 " ALE
 let g:ale_set_signs = v:false
 let g:ale_virtualtext_cursor = 0
@@ -438,15 +466,6 @@ let g:ale_linters = {
 \}
 " vim-javascript
 let g:javascript_plugin_jsdoc = 1
-
-" Fixes performance
-augroup javascript_folding
-    autocmd!
-    au FileType javascript setlocal foldmethod=indent
-augroup END
-
-" Use ale's builtin completion for typescript
-au! FileType typescript ++once set omnifunc=ale#completion#OmniFunc
 
 " GitGutter
 let g:gitgutter_map_keys = 0
