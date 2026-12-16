@@ -9,6 +9,11 @@
     NORMAL="${esc}0m"
 # ------------------------------------
 
+# Checks internet connection
+if ! : >/dev/udp/duckduckgo.com/53 ;then
+    exit
+fi
+
 closeProcess() {
     kill $CURRENT_SUB_PROCESS
     echo
@@ -48,24 +53,17 @@ vim -e +'
 }
 
 printf "$BOLD$Red%s$NORMAL:\n\n" "npm"
-function upgradeProject {
-    printf '%b' "$Gray"
-    pushd "$1" || return 1
-        printf '%b' "$NORMAL"
-        npm upgrade --min-release-age 4
-        printf '%b' "$Gray\n"
-    popd || return 1
-    printf '%b' "$NORMAL"
-}
 
-# Node and javascript
-cd ~/js-scripts/ || exit 1
-printf '%b' "$Gray" "\nGlobal packages:"$'\n' "$NORMAL"
+# Node and [java/type]script
+printf '%b' \
+       "$Gray" "\nGlobal packages:"$'\n' "$NORMAL"
 npm upgrade --global --min-release-age 4 &
 getPIDAndWait
 echo
 termux-fix-shebang "$PREFIX/bin/npm"
-upgradeProject project/ &
+
+# Inside ~/.shortcuts folder
+source ./update_npm_projects.bash &
 getPIDAndWait
 
 # Python
