@@ -21,7 +21,7 @@ trashCleanupTimeFile=~/.trash_cleanup_time
                "$trashCleanupTimeFile" &>/dev/null &
         )
         shopt -u nullglob
-        cleanupMsg="\n\e[107;38;5;232;1m Cleaning up the trash bin in the background... 🚮 \e[0m\n"
+        cleanupMsg="\e[107;38;5;232;1m Cleaning up the trash bin in the background... 🚮 \e[0m\n\n"
     }
     unset time
 }
@@ -137,7 +137,7 @@ export GPG_TTY
     ﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊
     echo -ne "\033[0m"
     ls --color=always --format=vertical --sort=size --reverse
-    echo -ne "$cleanupMsg\n"
+    echo -ne "$cleanupMsg"
 }
 _loaded_once=1
 source "$HOME"/.local/share/leaf/completions/leaf.bash
