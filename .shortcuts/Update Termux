@@ -11,6 +11,7 @@
 
 # Checks internet connection
 if ! : >/dev/udp/duckduckgo.com/53 ;then
+    printf '\e[31m%s\e[0m\n' "No internet connection found"
     exit
 fi
 
