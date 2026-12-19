@@ -6,6 +6,9 @@ ulimit -m 4000000   # max memory size: 4GB in kB
 ulimit -f 4000000   # file size:       2,048GB in 512 blocks
 ulimit -u 1250      # amount of processes
 
+# Don't delay terminated messages of jobs
+set -b
+
 trashCleanupTimeFile=~/.trash_cleanup_time
 (( SHLVL < 2 )) && [[ -f $trashCleanupTimeFile ]] && {
     mapfile -t time < "$trashCleanupTimeFile"
