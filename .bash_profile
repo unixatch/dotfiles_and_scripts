@@ -134,12 +134,12 @@ export GPG_TTY
 (( ! _loaded_once && SHLVL == 1 )) && {
     clear
     "cd" ~/storage/downloads/ || exit 1
-    cal --monday
+    ls --color=always --format=vertical --sort=size --reverse *.*
     echo -ne "\n\033[91m"
     echo \
     ﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊﹊
     echo -ne "\033[0m"
-    ls --color=always --format=vertical --sort=size --reverse
+    cal --monday
     echo -ne "$cleanupMsg"
 }
 _loaded_once=1
