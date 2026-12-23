@@ -10,9 +10,12 @@
 # ------------------------------------
 
 # Checks internet connection
-if ! : >/dev/udp/duckduckgo.com/53 ;then
-    printf '\e[31m%s\e[0m\n' "No internet connection found"
-    exit
+if ! (: >/dev/udp/duckduckgo.com/53) &>/dev/null ;then
+    exitCode=$?
+    printf '\n\e[31m%s\e[0m\n\e[?25l' "No internet connection found"
+    read -rn 1
+    printf '\e[?25h'
+    exit $exitCode
 fi
 
 closeProcess() {
