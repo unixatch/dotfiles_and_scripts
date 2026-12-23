@@ -19,6 +19,11 @@
     whitespace  = "fix"
     pager       = "delta"
     editor      = "vim"
+[pager]
+    blame  = delta
+    diff   = delta
+    reflog = delta
+    show   = delta
 
 [interactive]
     singleKey  = true
@@ -93,6 +98,7 @@
         git fsck \
         | awk '/dangling \\w+/ {print $NF}' \
     )
+    sclone = clone --depth=1
 
 [pull]
     ff = only
