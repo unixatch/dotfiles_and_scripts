@@ -25,7 +25,7 @@ set pumopt=border:single,margin,opacity:95,width:25,height:30
 set shortmess=finxtToOS
 
 " Fixes termguicolors
-au! VimEnter * source ~/.vim-colors | set termguicolors
+au! VimEnter * colorscheme customark
 au! BufRead */.vim-colors set syntax=vim
 
 " builtin man pager on K for certain filetypes

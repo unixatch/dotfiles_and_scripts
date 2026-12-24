@@ -1,3 +1,6 @@
+" Needed because they look wrong otherwise
+set termguicolors
+
 " Javascript only
 highlight jsImport term=underline ctermfg=81 guifg=#00BAD8
 highlight link jsFrom jsImport
@@ -52,6 +55,13 @@ highlight GitGutterChange guifg=#bbbbbb guibg=#111122
 highlight GitGutterChangeLine ctermfg=163 ctermbg=18
 highlight GitGutterDelete guifg=#bbbbbb guibg=#290000
 highlight GitGutterDeleteLine ctermfg=1
+
+" Diff mode colors
+highlight DiffAdd     guifg=#bbbbbb guibg=#002920
+highlight DiffDelete  cterm=bold guifg=#bbbbbb guibg=#290000
+highlight DiffTextAdd cterm=bold guifg=#bbbbbb guibg=#004900
+highlight DiffChange  guifg=#bbbbbb guibg=#080820
+highlight DiffText    guibg=#161627
 "highlight GitGutterChangeDeleteLineNr */
 
 " Different CursorLine so that it's easier
