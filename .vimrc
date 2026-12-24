@@ -517,7 +517,7 @@ call plug#begin()
     " Format normal text
     Plug 'godlygeek/tabular', { 'on': ['Tabularize', 'AddTabularPattern'] }
     " Git plugin
-    Plug 'tpope/vim-fugitive', { 'on': ['Git', 'Ggrep'] }
+    Plug 'tpope/vim-fugitive', { 'on': ['Git', 'Ggrep', 'Gdiff'] }
     " status line plugin
     Plug 'vim-airline/vim-airline'
     " An interface for all undo commands
