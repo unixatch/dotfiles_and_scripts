@@ -283,6 +283,7 @@ noremap gq :GitGutterQuickFixCurrentFile <bar> tab copen<CR>
 
 " vim-fugitive
 noremap <leader>g :tab Git<cr>
+noremap <leader>gd :Gdiff HEAD<cr>
 
 " snipMate
 imap <tab> <Plug>snipMateNextOrTrigger
