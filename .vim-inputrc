@@ -283,7 +283,8 @@ noremap gq :GitGutterQuickFixCurrentFile <bar> tab copen<CR>
 
 " vim-fugitive
 noremap <leader>g :tab Git<cr>
-noremap <leader>gd :Gdiff HEAD<cr>
+"                   ↓ colors to be correct
+noremap <leader>gd :ALEResetBuffer <bar> Gdiff HEAD <cr>
 
 " snipMate
 imap <tab> <Plug>snipMateNextOrTrigger
