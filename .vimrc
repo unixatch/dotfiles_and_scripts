@@ -24,6 +24,9 @@ set pumopt=border:single,margin,opacity:95,width:25,height:30
 " Basically the default without l
 set shortmess=finxtToOS
 
+" Making diffing good
+set diffopt+=inline:simple,linematch:60
+
 " Fixes termguicolors
 au! VimEnter * colorscheme customark
 au! BufRead */.vim-colors set syntax=vim
