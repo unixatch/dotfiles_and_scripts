@@ -269,6 +269,14 @@ map E %{{
     done
     exit $exitCodeOf7z
 }}
+# Handles multiple files for editing
+map e ${{
+    mapfile -t files <<< "$fx"
+    [[ $EDITOR == vim ]] && {
+        $EDITOR -p "${files[@]}"; exit
+    }
+    $EDITOR "${files[@]}"
+}}
 map <a-l> $7z l "$f" | $PAGER
 map p : paste; clear
 map M $mkdir "$PWD/new-dir"
