@@ -61,7 +61,7 @@ highlight DiffAdd     guifg=#bbbbbb guibg=#002920
 highlight DiffDelete  cterm=bold guifg=#bbbbbb guibg=#290000
 highlight DiffTextAdd cterm=bold guifg=#bbbbbb guibg=#004900
 highlight DiffChange  guifg=#bbbbbb guibg=#080820
-highlight DiffText    guibg=#161627
+highlight DiffText    guibg=#222629
 "highlight GitGutterChangeDeleteLineNr */
 
 " Different CursorLine so that it's easier
