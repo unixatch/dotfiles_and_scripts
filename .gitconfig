@@ -99,6 +99,7 @@
         | awk '/dangling \\w+/ {print $NF}' \
     )
     sclone = clone --depth=1
+    gr = grep --context 5 --ignore-case --heading
 
 [pull]
     ff = only
