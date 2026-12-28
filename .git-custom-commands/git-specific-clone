@@ -1,25 +1,43 @@
 #!/usr/bin/env bash
 
-# Checks
-if [[ -z "$1" || "$1" =~ --help|-h ]] ;then
-    echo "git specific-clone [--help|-h] <url> <specific-things...>"
-    echo
-    echo "It'll create a cloned repository with just the selected files"
-    exit
-fi
-if [[ ! "$1" =~ ^(http:\/\/|https:\/\/).*$ ]] ;then
-    echo -e "\e[31mNot an acceptable url\e[0m"
+usage() {
+    printf '%s\n' \
+        "git specific-clone [--help|-h] <url> <specific-things...>" \
+        "" \
+        "It'll create a cloned repository with just the selected files"
+}
+
+# No Args
+[[ -z $* ]] && { usage; exit; }
+
+# Parse args
+for (( i = 1; i < $#; ++i )) ;{
+    case "$1" in
+        http*://*)
+            URL="$1"; folder="${1##*/}"
+            shift
+        ;;
+        --shallowClone|-s)
+            shallowClone="--depth=1"
+            shift
+        ;;
+        --help|-h) usage; exit ;;
+        *)
+            thingsToCheckout=( "$@" )
+            break
+        ;;
+    esac
+}
+# No URL found
+if [[ -z $URL ]] ;then
+    printf "\e[31m%s\e[0m" "URL missing"
     exit 1
 fi
-
-URL="$1"
-folder="${1##*/}"
-shift
-thingsToCheckout=( "$@" )
 
 # Get the repo without creating the files
 # and try to get inside it
 git clone \
+    "${shallowClone}" \
     --no-checkout \
     --filter="blob:none" \
     "$URL"
