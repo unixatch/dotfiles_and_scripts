@@ -329,11 +329,14 @@ noremap [a <Plug>(ale_previous_wrap_error)
 noremap ]a <Plug>(ale_next_wrap_error)
 
 " git grep but as a quickfix list (vim-fugitive's implementation)
-func GitGrepSearch()
+func! GitGrepSearch()
     let input = input('Search pattern: ')
     if empty(input) | return "" | endif
 
-    Ggrep -q --context 5 --show-function input
+    execute "Ggrep -q"
+           \"  --context 5 --show-function"
+           \"  --recursive --ignore-case"
+           \$" '{input}'"
     wincmd j | normal tt
 endfunc
 noremap <silent> gs :call GitGrepSearch()<cr>
